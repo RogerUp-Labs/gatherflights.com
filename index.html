@@ -56,7 +56,7 @@
   /* top bar */
   .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; padding-block: 20px; }
   .top-nav { display: flex; gap: 18px; font-size: 15px; font-weight: 600; }
-  .top-nav a { color: var(--muted); text-decoration: none; border-radius: 4px; }
+  .top-nav a { color: var(--muted); text-decoration: none; border-radius: 4px; padding: 4px 0; margin: -4px 0; }
   .top-nav a:hover { color: var(--brand); text-decoration: underline; }
   .top .pill { margin-left: auto; }
   .top-nav a:focus-visible, .brand:focus-visible, footer a:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
@@ -233,10 +233,11 @@
   .phone:has(#sw-land:not(:checked)) .n-land { visibility: hidden; order: 1; }
   .phone:has(#sw-delay:not(:checked)) .n-delay { visibility: hidden; order: 1; }
   .phone:has(#sw-takeoff:not(:checked)) .n-takeoff { visibility: hidden; order: 1; }
+  .phone:has(#sw-mine:not(:checked)) .n-mine { visibility: hidden; order: 1; }
   .phone:has(#sw-outing:not(:checked)) .n-outing { visibility: hidden; order: 1; }
   .notifs-empty { display: none; position: absolute; left: 0; right: 0; text-align: center; color: #CFE5E2; font-size: 13px; padding: 18px 0; margin: 0; }
   .notifs-wrap { position: relative; }
-  .phone:has(#sw-land:not(:checked)):has(#sw-delay:not(:checked)):has(#sw-takeoff:not(:checked)):has(#sw-outing:not(:checked)) .notifs-empty { display: block; }
+  .phone:has(#sw-land:not(:checked)):has(#sw-delay:not(:checked)):has(#sw-takeoff:not(:checked)):has(#sw-mine:not(:checked)):has(#sw-outing:not(:checked)) .notifs-empty { display: block; }
   .try-hint { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0 0;
               font: 700 12px/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
   .try-hint::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor;
@@ -417,6 +418,8 @@
   .closing h2 { margin-bottom: 12px; }
   .closing p { color: var(--muted); margin: 0 auto 26px; max-width: 40ch; }
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; padding: 26px 0 40px; }
+  /* Bigger tap areas (24px is the accessibility minimum) without moving anything. */
+  footer a { padding: 4px 7px; margin: 0 -7px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
   footer a { color: var(--brand); }
 
@@ -602,12 +605,13 @@
           <span class="rb-done" role="status">In the app you'd type your new flight number next, and the board updates for everyone. <label for="rb-try">Back</label></span>
         </div>
       </div>
-      <div class="phone" role="group" aria-label="Example phone lock screen with GatherFlights alerts: Priya and Jordan landed, Maya is running 40 minutes late, Chris took off, and a reminder about tomorrow's ski day">
+      <div class="phone" role="group" aria-label="Example phone lock screen with GatherFlights alerts: Priya and Jordan landed, Maya is running 40 minutes late, your own flight's gate changed, Chris took off, and a reminder about tomorrow's ski day">
         <div class="phone-lock" aria-hidden="true"><div class="phone-day">Friday, November 13</div><div class="phone-time">11:05</div></div>
         <div class="notifs-wrap"><p class="notifs-empty" aria-hidden="true">All quiet. Turn a switch back on.</p>
         <ul class="notifs" aria-hidden="true">
           <li class="notif n-land" style="--d:3.4s"><img src="apple-touch-icon.png" alt=""><div class="notif-text"><div class="notif-top"><span>GatherFlights</span><span>now</span></div><b>Ski weekend</b>Priya and Jordan landed at DEN.</div></li>
           <li class="notif n-delay" style="--d:2.4s"><img src="apple-touch-icon.png" alt=""><div class="notif-text"><div class="notif-top"><span>GatherFlights</span><span>20m ago</span></div><b>Ski weekend</b>Maya's WN 2210 is running 40 min late. Now lands 2:45 PM.</div></li>
+          <li class="notif n-mine" style="--d:1.9s"><img src="apple-touch-icon.png" alt=""><div class="notif-text"><div class="notif-top"><span>GatherFlights</span><span>45m ago</span></div><b>Your flight</b>Gate changed. UA 1544 to DEN now leaves from B27.</div></li>
           <li class="notif n-takeoff" style="--d:1.4s"><img src="apple-touch-icon.png" alt=""><div class="notif-text"><div class="notif-top"><span>GatherFlights</span><span>1h ago</span></div><b>Ski weekend</b>Chris took off from AUS. WN 1388 lands DEN at 2:20 PM.</div></li>
           <li class="notif n-outing" style="--d:.4s"><img src="apple-touch-icon.png" alt=""><div class="notif-text"><div class="notif-top"><span>GatherFlights</span><span>yesterday</span></div><b>Ski day tomorrow</b>8:30 AM. Lift tickets are at the cabin.</div></li>
         </ul></div>
