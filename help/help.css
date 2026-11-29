@@ -29,7 +29,7 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-r
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px;
          letter-spacing: -0.01em; color: var(--brand); text-decoration: none; }
-.brand img { width: 30px; height: 30px; }
+.brand img { width: 30px; height: 30px; } .brand picture { display: flex; }
 .top-link { font: 600 13px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .1em;
             text-transform: uppercase; color: var(--brand); text-decoration: none;
             border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; background: var(--surface); }
@@ -135,4 +135,6 @@ b, strong { font-weight: 700; }
 .more h2 { margin-top: 24px; font-size: 19px; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; padding: 26px 0 40px; }
 footer a { color: var(--brand); }
+/* Bigger tap areas (24px is the accessibility minimum) without moving anything. */
+footer a { padding: 4px 7px; margin: 0 -7px; }
 footer .sep { padding: 0 3px; }
